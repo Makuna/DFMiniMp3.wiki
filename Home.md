@@ -1,0 +1,27 @@
+
+Please consider donating to the cause.  
+[![Donate](http://img.shields.io/paypal/donate.png?color=yellow)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=6AA97KE54UJR4)
+
+For quick questions jump on Gitter and ask away.  
+[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/Makuna/DFMiniMp3?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+
+# Overview
+This is an Arduino Library that supports the DFRobotics DFPlayer Mini MP3 module.  
+
+
+[Please see the FAQ for common questions and answers](https://github.com/Makuna/DFMiniMp3/wiki/FAQ).  
+
+Please read the product link before connecting your module, it will save you alot of time and effort.  
+[DFRobot's DFPlayer Mini Mp3](http://www.dfrobot.com/wiki/index.php/DFPlayer_Mini_SKU:DFR0299)
+
+[Just want to see the API Reference?](https://github.com/Makuna/DFMiniMp3/wiki/API-Reference) 
+
+## Supported Platforms
+* Any Arduino platform that has serial support
+
+## Smaller Code
+This library was written to be small in code size and memory usage compared to other libraries. The template based coding pattern allows the compiler to produce smaller code while still supporting all the options. This is important when you are working on smaller Arduinos like a Gemma.
+
+## [Examples](https://github.com/Makuna/DFMiniMp3/wiki/Examples)
+There are several examples that will help you get started.  They range from simple to complex and are always a good reference.
+
