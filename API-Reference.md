@@ -25,13 +25,13 @@ _track_ - the track number as listed in the filename.  The filename must start w
 
 ### void playFolderTrack(uint8_t folder, uint8_t track)  
 This will play the track from within the specific numbered folder.  
-An example filename would be sd:/002/013_ThisIsMyFavoriteSong.mp3, and calling `playMp3FolderTrack(2, 13)` would play it.  
+An example filename would be sd:/002/013_ThisIsMyFavoriteSong.mp3, and calling `playFolderTrack(2, 13)` would play it.  
 _folder_ - the folder number as listed in the folder name.  The foldername must be a three digit, zero padded number.  
 _track_ - the track number as listed in the track filename.  The filename must start with a three digit, zero padded number and any characters that follow will be ignored.  
 
 ### void playFolderTrack16(uint8_t folder, uint16_t track)  
 This will play the track from within the specific numbered folder.  
-An example filename would be sd:/08/2013_ThisIsMyFavoriteSong.mp3, and calling `playMp3FolderTrack16(8, 2013)` would play it.  
+An example filename would be sd:/08/2013_ThisIsMyFavoriteSong.mp3, and calling `playFolderTrack16(8, 2013)` would play it.  
 _folder_ - the folder number as listed in the folder name.  The foldername must be a two digit, zero padded number.  
 _track_ - the track number as listed in the track filename.  The filename must start with a four digit, zero padded number and any characters that follow will be ignored.  
 
