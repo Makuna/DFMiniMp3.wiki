@@ -25,3 +25,6 @@ This library was written to be small in code size and memory usage compared to o
 ## [Examples](https://github.com/Makuna/DFMiniMp3/wiki/Examples)
 There are several examples that will help you get started.  They range from simple to complex and are always a good reference.
 
+## Projects that use this library  
+* [North Pole Hotline](https://www.tooz.us/north-pole-hotline.html) - Push button phone gives you a Hotline to the North Pole
+
