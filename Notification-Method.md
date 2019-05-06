@@ -22,7 +22,7 @@ _errorCode_  - The code returned will be one of the following.
     DfMp3_Error_General - Inconclusive problem happened.  
 
 ### static void OnPlayFinished(uint16_t track)  
-A track has finished playing.  There are cases where this will get called more than once for the same track.  If you are using a repeating mode or random play, you will received only one between the tracks and a double when it stops.  If you play a single track, you should get a double, one for the finish of the track, and another for the finish of the command.  
+A track has finished playing.  There are cases where this will get called more than once for the same track.  If you are using a repeating mode or random play, you will receive only one between the tracks and a double when it stops.  If you play a single track, you should get called twice, one for the finish of the track, and another for the finish of the command.  This is a nuance of the chip.  
 _track_ - The track number of the track that finished.  
 
 ### static void OnCardOnline(uint16_t code)  
