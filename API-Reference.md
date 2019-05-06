@@ -4,7 +4,7 @@
 This will define the object with the given serial method and notification method.  
 
 _SERIAL_METHOD_ - the class type of the serial hardware support, usually either `HardwareSerial` or `SoftwareSerial`.  
-_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/API-Reference/Notification-Method) for more details.  
+_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/Notification-Method) for more details.  
 
 _serial_ - the instance of the serial hardware support that matches the provided SERIAL_METHOD.  
 
