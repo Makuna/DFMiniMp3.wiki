@@ -2,8 +2,10 @@
 # Constructors
 ### DFMiniMp3\<SERIAL_METHOD, NOTIFICATION_METHOD\>(T_SERIAL_METHOD& serial)  
 This will define the object with the given serial method and notification method.  
+
 _SERIAL_METHOD_ - the class type of the serial hardware support, usually either `HardwareSerial` or `SoftwareSerial`.  
-_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  
+_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/API-Reference/Notification-Method) for more details.  
+
 _serial_ - the instance of the serial hardware support that matches the provided SERIAL_METHOD.  
 
 # Methods  
@@ -97,9 +99,9 @@ _globalTrack_ - the global track number.  A global track number is the number of
 
  ### void setPlaybackSource(DfMp3_PlaySource source)  
  Sets the playback source.  Generally avoid calling this unless you know what you are doing.  
- _source_ - One of the following values
-    DfMp3_PlaySource_U -   
-    DfMp3_PlaySource_Sd -  (the default)
+ _source_ - One of the following values:  
+    DfMp3_PlaySource_Usb -   
+    DfMp3_PlaySource_Sd -  (the default)  
     DfMp3_PlaySource_Aux -  
     DfMp3_PlaySource_Sleep -  
     DfMp3_PlaySource_Flash -  
