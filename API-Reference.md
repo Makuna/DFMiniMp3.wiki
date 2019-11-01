@@ -139,3 +139,11 @@ _track_ - the track number as listed in the filename.  The filename must start w
 
 ### void stopAdvertisement()  
 This will stop the current playing advertisement and resume the original interrupted track.  
+
+### void disableDac()  
+This will disable the onboard DAC.  
+ **NOTE:**  This method does seem to work across most chips used on these modules, but it is not documented for all of them and may not work consistently.  
+
+### void enableDac()  
+This will enable the onboard DAC.  
+ **NOTE:**  This method does seem to work across some chips used on these modules, but it is not documented for all of them and has been demonstrated to not work consistently.  
