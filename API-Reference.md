@@ -108,7 +108,10 @@ _globalTrack_ - the global track number.  A global track number is the number of
 
  ### void sleep()  
  Cause the Mp3 module to go into a very low power mode.  This is useful for battery operated devices when long periods of no sound will be needed.  
- **Note:**  currently the only way to wake up the module that I know of is with `reset()`; but this is a slow process and may cause click noises in the audio output.  
+ **Note:**  
+ There are two confirmed ways to wake up a module. Try any of the two and see which works best for your particular hardware:
+ * Calling `reset()`, although this is a slow process and may cause click noises in the audio output
+ * Calling `setPlaybackSource(DfMp3_PlaySource_Sd)`
 
 ### void reset()  
 Reset the hardware module.  Calling this method will make the module not available for about one second and may cause noise in the audio output.  
