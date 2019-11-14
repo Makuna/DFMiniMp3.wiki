@@ -27,4 +27,5 @@ There are several examples that will help you get started.  They range from simp
 
 ## Projects that use this library  
 * [North Pole Hotline](https://www.tooz.us/north-pole-hotline.html) - Push button phone gives you a Hotline to the North Pole
+* [ABPlayer Mini](https://github.com/accidentalrebel/abplayer-mini) - An audiobook player based on the DFPlayer Mini Module.
 
