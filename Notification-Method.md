@@ -22,30 +22,35 @@ _errorCode_  - The code returned will be one of the following.
     DfMp3_Error_PacketChecksum - The packet received from the device had an incorrect checksum.  
     DfMp3_Error_General - Inconclusive problem happened.  
 
-### static void OnPlayFinished(uint16_t track)  
+### static void OnPlayFinished(DfMp3_PlaySources source, uint16_t track)  
 A track has finished playing.  There are cases where this will get called more than once for the same track.  If you are using a repeating mode or random play, you will receive only one between the tracks and a double when it stops.  If you play a single track, you should get called twice, one for the finish of the track, and another for the finish of the command.  This is a nuance of the chip.  
+_source_ - the source media the track was playing from.  The value will be one of the following  
+    DfMp3_PlaySources_Usb -  
+    DfMp3_PlaySources_Sd -  
+    DfMp3_PlaySources_Pc -  
+    DfMp3_PlaySources_Flash -  
 _track_ - The track number of the track that finished.  
 
-### static void OnCardOnline(uint16_t code)  
-The flash memory card media is online and ready for use.  
-_code_ -  (refer to the chip documentation)  
+### static void OnPlaySourceOnline(DfMp3_PlaySources source)  
+The source media is online and ready for use.  
+_source_ -  The value is a bit field with one or more of the following bits set  
+    DfMp3_PlaySources_Usb -  
+    DfMp3_PlaySources_Sd -  
+    DfMp3_PlaySources_Pc -  
+    DfMp3_PlaySources_Flash -  
 
-### static void OnUsbOnline(uint16_t code)  
-The attached USB media is online and ready for use.  
-_code_ -  (refer to the chip documentation)  
+### static void OnPlaySourceInserted(DfMp3_PlaySources source)  
+The source media was inserted.  
+_source_ -  The value is a bit field with one or more of the following bits set  
+    DfMp3_PlaySources_Usb -  
+    DfMp3_PlaySources_Sd -  
+    DfMp3_PlaySources_Pc -  
+    DfMp3_PlaySources_Flash -  
 
-### static void OnCardInserted(uint16_t code)  
-The flash memory card media was inserted.  
-_code_ -  (refer to the chip documentation)  
-
-### static void OnUsbInserted(uint16_t code)  
-The attached USB media was inserted.  
-_code_ -  (refer to the chip documentation)  
-
-### static void OnCardRemoved(uint16_t code)  
-The flash memory card media was removed.  
-_code_ -  (refer to the chip documentation)  
-
-### static void OnUsbRemoved(uint16_t code)  
-The attached USB media was removed.  
-_code_ -  (refer to the chip documentation)  
+### static void OnPlaySourceRemoved(DfMp3_PlaySources source)  
+The source media was removed.  
+_source_ -  The value is a bit field with one or more of the following bits set  
+    DfMp3_PlaySources_Usb -  
+    DfMp3_PlaySources_Sd -  
+    DfMp3_PlaySources_Pc -  
+    DfMp3_PlaySources_Flash -   
