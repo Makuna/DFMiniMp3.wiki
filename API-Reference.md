@@ -15,6 +15,14 @@ This will initialize the DFMiniMp3 and prepare it for use.  Call this within the
 ### void loop()  
 This will service the DFMiniMp3, listening for responses from the hardware.  Call this often within the sketches `loop()`.
 
+### DfMp3_PlaySources getPlaySources()  
+This will return the active play sources.  This method is not supported with all the generally compatible chips.  It will work with the YXS200-24SS chip.  It will not work with the MH2024K-24SS chip.  
+The return value is a bit field value with any of the following possible fields set.  
+    DfMp3_PlaySources_Usb -  
+    DfMp3_PlaySources_Sd -  
+    DfMp3_PlaySources_Pc -  
+    DfMp3_PlaySources_Flash -  
+
 ### void playGlobalTrack(uint16_t track)  
 This will play the given global track.  
 _track_ - the global track number.  A global track number is the number of the file as enumerated from all folders on the SD card.  It has no relationship to the file name.  You can use the `getTotalTrackCount()` to obtain the number of tracks enumerated.  
@@ -67,18 +75,22 @@ This will decrease the volume by 1.
 This will start playing the given globalTrack and have it loop continuously.  When the song finishes, it will restart at the beginning.
 _globalTrack_ - the global track number.  A global track number is the number of the file as enumerated from all folders on the SD card.  It has no relationship to the file name.  You can use the `getTotalTrackCount()` to obtain the number of tracks enumerated.  
 
- ### DfMp3_PlaybackMode getPlaybackMode()  
- Retreive the current playback mode.  
+### void loopFolder(uint8_t folder)  
+This will start playing the tracks within the given folder and have it loop continuously playing all songs within the folder.  
+_folder_ - (0-99) the folder number in the root represented as two digits.    
+
+### DfMp3_PlaybackMode getPlaybackMode()  
+Retreive the current playback mode.  
     DfMp3_PlaybackMode_Repeat -  
     DfMp3_PlaybackMode_FolderRepeat -  
     DfMp3_PlaybackMode_SingleRepeat -  
     DfMp3_PlaybackMode_Random -  
 
- ### void setRepeatPlay(bool repeat)  
- Set the mode to repeat play any file that is playing.  If set, the mp3 will loop continuously.  If not set, it will play once and then stop.  
+### void setRepeatPlay(bool repeat)  
+Set the mode to repeat play any file that is playing.  If set, the mp3 will loop continuously.  If not set, it will play once and then stop.  
 
- ### void setEq(DfMp3_Eq eq)  
- Set the equalizer mode.  
+### void setEq(DfMp3_Eq eq)  
+Set the equalizer mode.  
  _eq_ One of the equalizer modes.  
     DfMp3_Eq_Normal -  
     DfMp3_Eq_Pop -  
@@ -87,9 +99,9 @@ _globalTrack_ - the global track number.  A global track number is the number of
     DfMp3_Eq_Classic -  
     DfMp3_Eq_Bass -  
 
- ### DfMp3_Eq getEq()  
- Get the current equalizer mode.  
- returns one of these values.  
+### DfMp3_Eq getEq()  
+Get the current equalizer mode.  
+returns one of these values.  
     DfMp3_Eq_Normal -  
     DfMp3_Eq_Pop -  
     DfMp3_Eq_Rock -  
@@ -97,8 +109,8 @@ _globalTrack_ - the global track number.  A global track number is the number of
     DfMp3_Eq_Classic -  
     DfMp3_Eq_Bass - 
 
- ### void setPlaybackSource(DfMp3_PlaySource source)  
- Sets the playback source.  Generally avoid calling this unless you know what you are doing.  
+### void setPlaybackSource(DfMp3_PlaySource source)  
+Sets the playback source.  Generally avoid calling this unless you know what you are doing.  
  _source_ - One of the following values:  
     DfMp3_PlaySource_Usb -   
     DfMp3_PlaySource_Sd -  (the default)  
@@ -106,8 +118,8 @@ _globalTrack_ - the global track number.  A global track number is the number of
     DfMp3_PlaySource_Sleep -  
     DfMp3_PlaySource_Flash -  
 
- ### void sleep()  
- Cause the Mp3 module to go into a very low power mode.  This is useful for battery operated devices when long periods of no sound will be needed.  
+### void sleep()  
+Cause the Mp3 module to go into a very low power mode.  This is useful for battery operated devices when long periods of no sound will be needed.  
  **Note:**  
  There are two confirmed ways to wake up a module. Try any of the two and see which works best for your particular hardware:
  * Calling `reset()`, although this is a slow process and may cause click noises in the audio output
@@ -150,3 +162,6 @@ This will disable the onboard DAC.
 ### void enableDac()  
 This will enable the onboard DAC.  
  **NOTE:**  This method does seem to work across some chips used on these modules, but it is not documented for all of them and has been demonstrated to not work consistently.  
+
+### bool isOnline()  
+Will return if some media play source is online and ready to play.  
