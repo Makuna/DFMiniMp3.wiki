@@ -86,8 +86,11 @@ Retreive the current playback mode.
     DfMp3_PlaybackMode_SingleRepeat -  
     DfMp3_PlaybackMode_Random -  
 
-### void setRepeatPlay(bool repeat)  
+### void setRepeatPlayCurrentTrack(bool repeat)  
 Set the mode to repeat play any file that is playing.  If set, the mp3 will loop continuously.  If not set, it will play once and then stop.  
+
+### void setRepeatPlayAllInRoot(bool repeat)  
+Set the mode to repeat play all files that are the root of the media.  If set, it will loop continuously.  If not set, it will play once and then stop.  
 
 ### void setEq(DfMp3_Eq eq)  
 Set the equalizer mode.  
