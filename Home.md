@@ -30,3 +30,7 @@ There are several examples that will help you get started.  They range from simp
 * [ABPlayer Mini](https://github.com/accidentalrebel/abplayer-mini) - An audiobook player based on the DFPlayer Mini Module.
 * [ESPboy mp3 module](https://github.com/ESPboy-edu/ESPboy_MP3Player)- An mp3 module for [ESPboy project](https://hackaday.io/project/164830-espboy-games-iot-stem-for-education-fun)
 
+## Helpers
+Making the handling of DFminiMp3 more comfortable
+* [File/Folder structurer, automatically copying and renaming .mp3 files based on .m3u playlists](https://github.com/Schallbert/DFplayer_AutoStructureFromPlaylist)
+
