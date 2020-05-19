@@ -152,7 +152,7 @@ This will return the count of tracks in all folders, including advertisements.
 _source_ - the media source to enumerate.  One of the following values.  
     DfMp3_PlaySource_Usb -  through the USB interface if present  
     DfMp3_PlaySource_Sd -  on the SD card, the most common source   
-    DfMp3_PlaySource_Flash -  on the flash memory solder on the board if present  
+    DfMp3_PlaySource_Flash -  on the flash memory soldered on the board if present  
 
 ### void playAdvertisement(uint16_t track)  
 This will pause the current playing track, then play the given advertisement track, and when the advertisement track is finished, it will resume the original track where it was interrupted.  
