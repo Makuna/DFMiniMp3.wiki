@@ -55,8 +55,14 @@ This will cause the current track to stop and the next track to start playing im
 ### void prevTrack()  
 This will cause the current track to stop and the previous track to start playing immediately.  
 
-### uint16_t getCurrentTrack()  
-This will return the current playing track.
+### uint16_t getCurrentTrack(DfMp3_PlaySource source)  
+This will return the current playing track from the given source.
+ _source_ - One of the following values:  
+    DfMp3_PlaySource_Usb -   
+    DfMp3_PlaySource_Sd -  (the default)  
+    DfMp3_PlaySource_Aux -  
+    DfMp3_PlaySource_Sleep -  
+    DfMp3_PlaySource_Flash -  
 
 ### void setVolume(uint8_t volume)  
 This will set the playback volume.  
@@ -77,10 +83,10 @@ _globalTrack_ - the global track number.  A global track number is the number of
 
 ### void loopFolder(uint8_t folder)  
 This will start playing the tracks within the given folder and have it loop continuously playing all songs within the folder.  
-_folder_ - (0-99) the folder number in the root represented as two digits.    
+_folder_ - (0-99) the folder number in the root represented as two digits zero padded.    
 
 ### DfMp3_PlaybackMode getPlaybackMode()  
-Retreive the current playback mode.  
+Retrieve the current playback mode.  
     DfMp3_PlaybackMode_Repeat -  
     DfMp3_PlaybackMode_FolderRepeat -  
     DfMp3_PlaybackMode_SingleRepeat -  
@@ -116,7 +122,7 @@ returns one of these values.
 Sets the playback source.  Generally avoid calling this unless you know what you are doing.  
  _source_ - One of the following values:  
     DfMp3_PlaySource_Usb -   
-    DfMp3_PlaySource_Sd -  (the default)  
+    DfMp3_PlaySource_Sd -  the most common value   
     DfMp3_PlaySource_Aux -  
     DfMp3_PlaySource_Sleep -  
     DfMp3_PlaySource_Flash -  
@@ -132,7 +138,7 @@ Cause the Mp3 module to go into a very low power mode.  This is useful for batte
 Reset the hardware module.  Calling this method will make the module not available for about one second and may cause noise in the audio output.  
 
 ### void start()  
-This will start playing the current track where it was paused at.  
+This will resume playing the current track where it was paused at.  
 
 ### void pause()  
 This will pause the current playing track.  
@@ -153,6 +159,9 @@ _source_ - the media source to enumerate.  One of the following values.
     DfMp3_PlaySource_Usb -  through the USB interface if present  
     DfMp3_PlaySource_Sd -  on the SD card, the most common source   
     DfMp3_PlaySource_Flash -  on the flash memory soldered on the board if present  
+
+### uint16_t getTotalFolderCount()
+This will return the count of folders in the root of the media.  
 
 ### void playAdvertisement(uint16_t track)  
 This will pause the current playing track, then play the given advertisement track, and when the advertisement track is finished, it will resume the original track where it was interrupted.  
