@@ -180,4 +180,4 @@ This will enable the onboard DAC.
  **NOTE:**  This method does seem to work across some chips used on these modules, but it is not documented for all of them and has been demonstrated to not work consistently.  
 
 ### bool isOnline()  
-Will return if some media play source is online and ready to play.  
+Will return `true` if some media play source is online and ready to play.  
