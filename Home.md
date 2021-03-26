@@ -29,6 +29,7 @@ There are several examples that will help you get started.  They range from simp
 * [North Pole Hotline](https://www.tooz.us/north-pole-hotline.html) - Push button phone gives you a Hotline to the North Pole
 * [ABPlayer Mini](https://github.com/accidentalrebel/abplayer-mini) - An audiobook player based on the DFPlayer Mini Module.
 * [ESPboy mp3 module](https://github.com/ESPboy-edu/ESPboy_MP3Player)- An mp3 module for [ESPboy project](https://hackaday.io/project/164830-espboy-games-iot-stem-for-education-fun)
+* [Nfc-controlled Mp3 player for kids](https://github.com/Schallbert/Tonuino_alternativeFirmware)
 
 ## Helpers
 Making the handling of DFminiMp3 more comfortable
