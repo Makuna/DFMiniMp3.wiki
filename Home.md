@@ -16,7 +16,7 @@ Please read the product link before connecting your module, it will save you alo
 
 [Just want to see the API Reference?](https://github.com/Makuna/DFMiniMp3/wiki/API-Reference) 
 
-## Seeking help 
+## Seeking Help 
 There are several locations you can seek help and ask questions.  They are...
 * [Github Discussion section](https://github.com/Makuna/DFMiniMp3/discussions)  
 * [Gitter Channel](https://gitter.im/DFMiniMp3/Lobby)  
