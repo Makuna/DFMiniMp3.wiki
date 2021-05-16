@@ -11,7 +11,7 @@ This will be called if an error occurred.
 _errorCode_  - The code returned will be one of the following.  
     DfMp3_Error_Busy = 1 -  (see chip documentation)  Usually the media was not found.  
     DfMp3_Error_Sleeping = 2 -  (see chip documentation)  The chip is in sleep mode.  
-    DfMp3_Error_SerialWrongStack = 3 -  (see chip documentation)  
+    DfMp3_Error_SerialWrongStack = 3 -  (see chip documentation)  The last command or request was not received correctly.  Check wiring and GND connections.
     DfMp3_Error_CheckSumNotMatch = 4 -  (see chip documentation)  Communications error on the hardware level.  Check wiring and GND connections.  
     DfMp3_Error_FileIndexOut = 5 -  (see chip documentation)  File index out of bounds.  
     DfMp3_Error_FileMismatch = 6 -  (see chip documentation)  Can not find file.  
