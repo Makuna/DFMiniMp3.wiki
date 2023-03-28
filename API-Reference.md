@@ -20,13 +20,26 @@ DFMiniMp3<SoftwareSerial, Mp3Callbacks, Mp3ChipMH2024K16SS> mp3(SoftSerial);
 ``` 
 
 # Methods  
-### void begin()  
-This will initialize the DFMiniMp3 and prepare it for use.  Call this within the sketches `setup()`.
+### void begin(unsigned long baud = 9600)  
+This will initialize the DFMiniMp3 and prepare it for use.  Call this within the sketches `setup()`.  
+
+_baud_ - (defaults to 9600) the baud rate the module communicates at.  It is rare you will need to provide this.  
+
+### void begin(int8_t rxPin, int8_t txPin, unsigned long baud = 9600)  
+This alternative begin will initialize the DFMiniMp3 and prepare it for use in the case that pins can be set for the serial device when its `begin()` is called.  Call this within the sketches `setup()`.  
+
+_rxPin_ - the receive pin for the serial.  
+_txPin_ - the transmit pin for the serial.  
+_baud_ - (defaults to 9600) the baud rate the module communicates at.  It is rare you will need to provide this.  
+
+### void setComRetries(uint8_t retries)  
+This changes the number retries used when the module has communications problems.  The default is 3 and this should not need to be called.  
 
 ### void loop()  
 This will service the DFMiniMp3, listening for responses from the hardware.  Call this often within the sketches `loop()`.
 
 ### DfMp3_PlaySources getPlaySources()  
+**DEPRECATED** - the return communication is the same as the play source online notification, and thus will cause issues.  
 This will return the active play sources.  This method is not supported with all the generally compatible chips.  It will work with the YXS200-24SS chip.  It will not work with the MH2024K-24SS chip.  
 The return value is a bit field value with any of the following possible fields set.  
     DfMp3_PlaySources_Usb -  
