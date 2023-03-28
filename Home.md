@@ -14,7 +14,8 @@ This is an Arduino Library that supports the DFRobotics DFPlayer Mini MP3 module
 Please read the product link before connecting your module, it will save you alot of time and effort.  
 [DFRobot's DFPlayer Mini Mp3](http://www.dfrobot.com/wiki/index.php/DFPlayer_Mini_SKU:DFR0299)
 
-[Just want to see the API Reference?](https://github.com/Makuna/DFMiniMp3/wiki/API-Reference) 
+[Just want to see the API Reference?](https://github.com/Makuna/DFMiniMp3/wiki/API-Reference)  
+[Debug features to help diagnose problems you may have run into](https://github.com/Makuna/DFMiniMp3/wiki/Debug-Features)  
 
 ## Seeking Help 
 There are several locations you can seek help and ask questions.  They are...
