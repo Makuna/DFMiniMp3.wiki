@@ -1,8 +1,13 @@
 When you construct the DFMiniMp3 instance in your sketch, you must provide a class that will be called when notifications happen that you may want to respond to.  The example sketches provide simple implementations that you can build from.
 
-This class you provide can be named anything that doesn't conflict with any other name in your sketch and included libraries, and the name used below, and, in the example, sketches are just a suggestion.  
+This class you provide can be named anything that doesn't conflict with any other name in your sketch and included libraries.  The name used below and in the example sketches are just a suggestion.  
 
-All members must be static methods as there is no instance of this class created.
+All members must be static methods as there is no instance of this class created.  
+
+If you get warnings or errors that an argument is not used in your implementation, you can use the `[[maybe_unused]]` attribute to mark it as possibly unused like this.  
+```
+static void OnError([[maybe_unused]] DfMp3& mp3, uint16_t errorCode)
+```
 
 # Members:  
 ### static void OnError(DfMp3& mp3, uint16_t errorCode)  
@@ -17,6 +22,9 @@ _errorCode_  - The code returned will be one of the following.
     DfMp3_Error_FileIndexOut = 5 -  (see chip documentation)  File index out of bounds.  
     DfMp3_Error_FileMismatch = 6 -  (see chip documentation)  Can not find file.  
     DfMp3_Error_Advertise = 7 -  (see chip documentation)  In advertisement.  
+    DfMp3_Error_SdReadFail = 8 - (see chip documentation)  SD card failed
+    DfMp3_Error_FlashReadFail = 9 - (see chip documentation) Flash mem failed
+    DfMp3_Error_EnteredSleep = 10 - (see chip documentation) entered sleep   
     DfMp3_Error_RxTimeout - An expected response from the device timed out while waiting.  Check wiring.  
     DfMp3_Error_PacketSize - The packet received from the device is the incorrect size.  
     DfMp3_Error_PacketHeader - The packet received from the device had an incorrect header.  
