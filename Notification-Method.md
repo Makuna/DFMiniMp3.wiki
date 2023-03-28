@@ -12,6 +12,7 @@ static void OnError([[maybe_unused]] DfMp3& mp3, uint16_t errorCode)
 # Members:  
 ### static void OnError(DfMp3& mp3, uint16_t errorCode)  
 This will be called if an error occurred.  
+**Note:** Most communications will be retried three times before falling through to call this.  So if you get this notification, there is a significant issue that needs to be addressed.  Often the device is not wired correctly.  If your device mostly works then the wiring needs to be improved.  
 
 _mp3_ - The DfMp3 object instance the notification is being triggered from.  
 _errorCode_  - The code returned will be one of the following.  
