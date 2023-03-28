@@ -1,27 +1,23 @@
-# Debug Features  
-### DfMiniMp3Debug
-The DfMiniMp3Debug feature provides an ability to turn on low level debug output of the communications between the Arduino and the MP3 chip.  This is useful in diagnosing communications errors or missing features with some MP3 chip sets.  
-To use the feature, you must be able to use a serial output for debug outputs.  Most sketches will use `Serial` object for this very purpose, but the DfMiniMp3Debug feature doesn't require that it be that specific serial object, just one that you can capture the output on.  
-Just define the serial object you want to use before you include the library header file like the following.
-```
-#define DfMiniMp3Debug Serial
-#include <DFMiniMp3.h>
-```
-This will then display the hex dump of the communications in the serial output like the following.
-```
-OUT  7e ff 06 48 00 00 00 fe b3 ef
-IN  7e ff 06 48 00 03 e8 fd c8 ef
-```
-While you may not be able to make sense of this information, it is very useful to include in issues and discussions to help remotely troubleshoot problems.  
+# Construction and Template Arguments
+The constructor will require the declaration of several template arguments that specialize the class to the sketch writer's needs.  Some of these class types are provided and some are required by the user to provide.  
 
-# Constructors
-### DFMiniMp3\<SERIAL_METHOD, NOTIFICATION_METHOD\>(T_SERIAL_METHOD& serial)  
-This will define the object with the given serial method and notification method.  
+### DFMiniMp3\<T_SERIAL_METHOD, T_NOTIFICATION_METHOD, T_CHIP_VARIANT\>(T_SERIAL_METHOD& serial)  
 
-_SERIAL_METHOD_ - the class type of the serial hardware support, usually either `HardwareSerial` or `SoftwareSerial`.  
-_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/Notification-Method) for more details.  
+_T_SERIAL_METHOD_ - the class type of the serial hardware support, usually either `HardwareSerial` or `SoftwareSerial`.  
+_T_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/Notification-Method) for more details.  The examples also demonstrate simple implementations.  
+_T_CHIP_VARIANT_ - (optional) the class type of the chip variant you have, usually either `Mp3ChipOriginal` or `Mp3ChipMH2024K16SS`.  The default is Mp3ChipOriginal.  
 
-_serial_ - the instance of the serial hardware support that matches the provided SERIAL_METHOD.  
+_serial_ - the instance of the serial support that matches the provided SERIAL_METHOD.  
+
+The following example uses the hardware serial instance `Serial1` with the user provided callback class named `Mp3Callbacks`.   
+```
+DFMiniMp3<HardwareSerial, Mp3Callbacks> mp3(Serial1);
+```
+The following example uses the software serial instance `SoftSerial` with the user provided callback class named `Mp3Callbacks` specialized for the MH2024K16SS chip.  
+
+```
+DFMiniMp3<SoftwareSerial, Mp3Callbacks, Mp3ChipMH2024K16SS> mp3(SoftSerial);
+``` 
 
 # Methods  
 ### void begin()  
