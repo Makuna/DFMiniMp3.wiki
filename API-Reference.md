@@ -47,6 +47,9 @@ The return value is a bit field value with any of the following possible fields 
     DfMp3_PlaySources_Pc -  
     DfMp3_PlaySources_Flash -  
 
+### uint16_t getSoftwareVersion()  
+This will return current software/firmware version used within the MP3 module.  
+
 ### void playGlobalTrack(uint16_t track)  
 This will play the given global track.  
 _track_ - the global track number.  A global track number is the number of the file as enumerated from all folders on the SD card.  It has no relationship to the file name.  You can use the `getTotalTrackCount()` to obtain the number of tracks enumerated.  
@@ -80,7 +83,7 @@ This will cause the current track to stop and the next track to start playing im
 This will cause the current track to stop and the previous track to start playing immediately.  
 
 ### uint16_t getCurrentTrack(DfMp3_PlaySource source)  
-This will return the current playing track from the given source.
+This will return the current playing track from the given source.  
  _source_ - One of the following values:  
     DfMp3_PlaySource_Usb -   
     DfMp3_PlaySource_Sd -  (the default)  
@@ -102,7 +105,7 @@ This will increase the volume by 1.
 This will decrease the volume by 1.  
 
 ### void loopGlobalTrack(uint16_t globalTrack)  
-This will start playing the given globalTrack and have it loop continuously.  When the song finishes, it will restart at the beginning.
+This will start playing the given globalTrack and have it loop continuously.  When the song finishes, it will restart at the beginning.  
 _globalTrack_ - the global track number.  A global track number is the number of the file as enumerated from all folders on the SD card.  It has no relationship to the file name.  You can use the `getTotalTrackCount()` to obtain the number of tracks enumerated.  
 
 ### void loopFolder(uint8_t folder)  
@@ -110,7 +113,7 @@ This will start playing the tracks within the given folder and have it loop cont
 _folder_ - (0-99) the folder number in the root represented as two digits zero padded.    
 
 ### DfMp3_PlaybackMode getPlaybackMode()  
-Retrieve the current playback mode.  
+Retrieve the current playback mode.  It will be one of the following.  
     DfMp3_PlaybackMode_Repeat -  
     DfMp3_PlaybackMode_FolderRepeat -  
     DfMp3_PlaybackMode_SingleRepeat -  
@@ -154,15 +157,15 @@ Sets the playback source.  Generally avoid calling this unless you know what you
 ### void sleep()  
 Cause the Mp3 module to go into a very low power mode.  This is useful for battery operated devices when long periods of no sound will be needed.  
  **Note:**  
- There are two confirmed ways to wake up a module. Try any of the two and see which works best for your particular hardware:
- * Calling `reset()`, although this is a slow process and may cause click noises in the audio output
- * Calling `setPlaybackSource(DfMp3_PlaySource_Sd)`
+ There are two confirmed ways to wake up a module. Try any of the two and see which works best for your particular hardware:  
+ * Calling `reset()`, although this is a slow process and may cause click noises in the audio output  
+ * Calling `setPlaybackSource(DfMp3_PlaySource_Sd)`  
 
 ### void reset()  
 Reset the hardware module.  Calling this method will make the module not available for about one second and may cause noise in the audio output.  
 
 ### void start()  
-This will resume playing the current track where it was paused at.  
+This will resume playing the current track where it was paused at.  Some modules have required calling this before anything is played.  
 
 ### void pause()  
 This will pause the current playing track.  
@@ -170,8 +173,27 @@ This will pause the current playing track.
 ### void stop()  
 This will stop the current playing track.  
 
-### uint16_t getStatus()  
-This will return the current status.  The exact meaning of the status isn't well documented.
+### DfMp3_Status getStatus()  
+This will return the current status.  
+```
+struct DfMp3_Status {
+    DfMp3_StatusSource source;
+    DfMp3_StatusState state;
+};
+```
+_source_ - one of the following  
+DfMp3_StatusSource_General - some modules don't provide specific sources so they will return this  
+DfMp3_StatusSource_Usb -  
+DfMp3_StatusSource_Sd -  
+DfMp3_StatusSource_Sleep -  some modules the source will also return this state  
+
+_state_ - one of the following  
+DfMp3_StatusState_Idle -  
+DfMp3_StatusState_Playing -  
+DfMp3_StatusState_Paused -  
+DfMp3_StatusState_Sleep -  
+DfMp3_StatusState_Shuffling - switching tracks to continue playing  
+
 
 ### uint16_t getFolderTrackCount(uint16_t folder)  
 This will return the count of tracks in the given folder  
