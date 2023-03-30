@@ -7,7 +7,7 @@ _T_SERIAL_METHOD_ - the class type of the serial hardware support, usually eithe
 _T_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/Notification-Method) for more details.  The examples also demonstrate simple implementations.  
 _T_CHIP_VARIANT_ - (optional) the class type of the chip variant you have, usually either `Mp3ChipOriginal` or `Mp3ChipMH2024K16SS`.  The default is Mp3ChipOriginal.  
 
-_serial_ - the instance of the serial support that matches the provided SERIAL_METHOD.  
+_serial_ - the instance of the serial support that matches the provided T_SERIAL_METHOD.  
 
 The following example uses the hardware serial instance `Serial1` with the user provided callback class named `Mp3Callbacks`.   
 ```
