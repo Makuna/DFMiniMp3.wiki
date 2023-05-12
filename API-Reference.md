@@ -163,6 +163,7 @@ Cause the Mp3 module to go into a very low power mode.  This is useful for batte
 
 ### void reset()  
 Reset the hardware module.  Calling this method will make the module not available for about one second and may cause noise in the audio output.  
+During software development it is a good practice to call this right after begin() to put the MP3 Module into a known state.  In a final product, there is an assumption that the uC and the MP3 Module will be powered on together and thus will start in a known state; so it can be removed then.  
 
 ### void start()  
 This will resume playing the current track where it was paused at.  Some modules have required calling this before anything is played.  
