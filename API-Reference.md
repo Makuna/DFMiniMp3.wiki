@@ -199,6 +199,7 @@ DfMp3_StatusState_Shuffling - switching tracks to continue playing
 ### uint16_t getFolderTrackCount(uint16_t folder)  
 This will return the count of tracks in the given folder  
 _folder_ - the folder number to enumerate files within.  
+**NOTE:**  If the count returned doesn't match your expectations, [please read this discussion](https://github.com/Makuna/DFMiniMp3/discussions/142) where one chip returns the last accessed folder and ignores the passed in folder id.
 
 ### uint16_t getTotalTrackCount(DfMp3_PlaySource source)  
 This will return the count of tracks in all folders, including advertisements.  
