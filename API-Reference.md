@@ -1,12 +1,12 @@
 # Construction and Template Arguments
 The constructor will require the declaration of several template arguments that specialize the class to the sketch writer's needs.  Some of these class types are provided and some are required by the user to provide.  
 
-### DFMiniMp3\<T_SERIAL_METHOD, T_NOTIFICATION_METHOD, T_CHIP_VARIANT\>(T_SERIAL_METHOD& serial)  
+### DFMiniMp3\<T_SERIAL_METHOD, T_NOTIFICATION_METHOD, T_CHIP_VARIANT, C_ACK_TIMEOUT\>(T_SERIAL_METHOD& serial)  
 
 _T_SERIAL_METHOD_ - the class type of the serial hardware support, usually either `HardwareSerial` or `SoftwareSerial`.  
 _T_NOTIFICATION_METHOD_ - the class type of the notification handler, you must provide this.  Please read [Implementing a notification method](//github.com/Makuna/DFMiniMp3/wiki/Notification-Method) for more details.  The examples also demonstrate simple implementations.  
-_T_CHIP_VARIANT_ - (optional) the class type of the chip variant you have, usually either `Mp3ChipOriginal` or `Mp3ChipMH2024K16SS`.  The default is Mp3ChipOriginal.  In the rare case you have a chip that doesn't support ACK feature, then you use `Mp3ChipIncongruousNoAck`.
-
+_T_CHIP_VARIANT_ - (optional) the class type of the chip variant you have, usually either `Mp3ChipOriginal` or `Mp3ChipMH2024K16SS`.  The default is Mp3ChipOriginal.  In the rare case you have a chip that doesn't support ACK feature, then you use `Mp3ChipIncongruousNoAck`.  
+_C_ACK_TIMEOUT_ - (optional) the value in milliseconds to use for serial timeout when waiting for an ACK from the chip.  The default is 900 ms.  
 _serial_ - the instance of the serial support that matches the provided T_SERIAL_METHOD.  
 
 The following example uses the hardware serial instance `Serial1` with the user provided callback class named `Mp3Callbacks`.   
@@ -17,6 +17,12 @@ The following example uses the software serial instance `SoftSerial` with the us
 
 ```
 DFMiniMp3<SoftwareSerial, Mp3Callbacks, Mp3ChipMH2024K16SS> mp3(SoftSerial);
+``` 
+
+The following example sets the ACK timeout to 1600 ms if your chip requires a longer serial timeout.  
+
+```
+DFMiniMp3<SoftwareSerial, Mp3Callbacks, Mp3ChipMH2024K16SS, 1600> mp3(SoftSerial);
 ``` 
 
 # Methods  
